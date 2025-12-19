@@ -1,50 +1,72 @@
-# Welcome to your Expo app 👋
+# 📱 TEDxMMCOE Command Center
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**Version:** 1.0 (Prototype)  
+**Status:** Event-Ready  
+**Tech:** React Native (Expo) + Firebase Firestore
 
-## Get started
+This is the official communication app for the TEDxMMCOE organizing team. It replaces walkie-talkies with a real-time chat interface that works over College Wi-Fi and 4G.
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 🚀 Setup Instructions for the Team
 
-2. Start the app
+### 1. Prerequisites
+Before you start, make sure you have:
+* **Node.js** installed on your laptop.
+* **Git** installed.
+* **Expo Go** app installed on your phone (Android/iOS).
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### 2. Installation
+Open your terminal and run:
 
 ```bash
-npm run reset-project
-```
+# 1. Clone the repo
+git clone [https://github.com/tanmayg008/TEDx-Command-Center.git](https://github.com/tanmayg008/TEDx-Command-Center.git)
+cd TEDx-Command-Center
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+# 2. Install dependencies (this re-downloads the 'hidden' node_modules)
+npm install
+3. ⚠️ IMPORTANT: Set Your Identity
+Do not skip this step. By default, everyone is "Chief of Staff". You must change this to your own role.
 
-## Learn more
+Open app/index.js in VS Code.
 
-To learn more about developing your project with Expo, look at the following resources:
+Scroll to the very bottom (around line 90).
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Find the user object:
 
-## Join the community
+JavaScript
 
-Join our community of developers creating universal apps.
+user={{
+  _id: 1,               // <--- CHANGE THIS to a unique number (2, 3, 4...)
+  name: 'Chief of Staff', // <--- CHANGE THIS to your Name/Role (e.g., 'Stage Manager')
+}}
+Save the file.
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+4. Running the App
+Since we are moving between College Wi-Fi and Mobile Data, always run in Tunnel Mode:
+
+Bash
+
+npx expo start --tunnel
+Scan the QR code with the Expo Go app on your phone.
+
+🆘 Troubleshooting
+"Network Error" or Infinite Loading:
+
+Stop the server (Ctrl + C).
+
+Run npx expo start --tunnel -c (The -c clears the cache).
+
+Chat not updating:
+
+Check if you are on the correct Channel tab (Alerts vs Stage).
+
+Restart the app on your phone.
+
+📡 Operational Rules
+🚨 ALERTS: Read-only. Used for critical announcements (Lunch, Fire, Doors Open).
+
+🎤 Stage: Only for Tech & Stage crew cues.
+
+👤 Guest Channels: Private coordination for guest handling.
